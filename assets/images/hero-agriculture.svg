@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" role="img" aria-label="Illustration of a connected smart farm with soil and weather analytics">
+  <defs>
+    <linearGradient id="sky" x1="40" y1="20" x2="720" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ECFDF5"/>
+      <stop offset=".55" stop-color="#DCFCE7"/>
+      <stop offset="1" stop-color="#F8FAF7"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="100" y1="300" x2="600" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86EFAC"/>
+      <stop offset="1" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="200" y1="340" x2="680" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#15803D"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="300" y1="400" x2="420" y2="530" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A16207"/>
+      <stop offset="1" stop-color="#713F12"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#14532D" flood-opacity=".13"/>
+    </filter>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#14532D" flood-opacity=".1"/>
+    </filter>
+  </defs>
+
+  <rect x="10" y="10" width="740" height="520" rx="34" fill="url(#sky)"/>
+  <circle cx="610" cy="112" r="57" fill="#FDE68A" opacity=".75"/>
+  <circle cx="610" cy="112" r="38" fill="#EAB308" opacity=".55"/>
+  <path d="M0 350C110 286 180 286 280 336C374 384 430 332 526 304C628 274 698 298 760 338V540H0V350Z" fill="url(#hillFar)" opacity=".9"/>
+  <path d="M0 405C112 350 206 368 300 416C402 468 486 410 586 388C664 370 720 384 760 406V540H0V405Z" fill="url(#hillNear)"/>
+
+  <g opacity=".33" stroke="#14532D" stroke-width="2" stroke-linecap="round">
+    <path d="M92 438c60-22 114-20 170 4s118 24 184 0"/>
+    <path d="M130 470c58-20 108-18 158 4s108 22 168 0"/>
+    <path d="M188 502c48-16 90-14 132 4s86 18 136 0"/>
+  </g>
+
+  <g transform="translate(504 395)">
+    <ellipse cx="58" cy="104" rx="80" ry="15" fill="#14532D" opacity=".15"/>
+    <rect x="38" y="52" width="40" height="52" rx="7" fill="#14532D"/>
+    <rect x="46" y="60" width="24" height="13" rx="3" fill="#DCFCE7" opacity=".85"/>
+    <circle cx="58" cy="82" r="5" fill="#EAB308"/>
+    <path d="M58 52V25" stroke="#14532D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M58 32c-10-2-16-10-16-20 10 0 16 8 16 20Z" fill="#16A34A"/>
+    <path d="M58 32c10-2 16-10 16-20-10 0-16 8-16 20Z" fill="#22C55E"/>
+    <path d="M78 66h22M78 75h14" stroke="#14532D" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="52" y="94" width="326" height="120" rx="20" fill="#FFFFFF"/>
+    <rect x="72" y="115" width="42" height="42" rx="13" fill="#DCFCE7"/>
+    <path d="M93 147V128M93 134c-7 0-11-4-11-10 7 0 11 4 11 10ZM93 137c6 0 10-4 10-9-6 0-10 4-10 9Z" fill="#16A34A"/>
+    <text x="128" y="132" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#16A34A" letter-spacing="1.4">SMART FARMING</text>
+    <text x="128" y="157" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#14532D">Soil + climate, connected</text>
+    <text x="128" y="179" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" fill="#64748B">Seven inputs become one explainable decision.</text>
+    <rect x="72" y="188" width="92" height="6" rx="3" fill="#E5E7EB"/>
+    <rect x="72" y="188" width="68" height="6" rx="3" fill="#16A34A"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="406" y="156" width="250" height="150" rx="20" fill="#FFFFFF"/>
+    <text x="430" y="184" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#64748B" letter-spacing="1.2">SOIL NUTRIENTS</text>
+    <circle cx="440" cy="212" r="15" fill="#FEF3C7"/>
+    <path d="M440 222V209M440 214c-5 0-8-3-8-7 5 0 8 3 8 7Z" stroke="#CA8A04" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <rect x="466" y="204" width="156" height="7" rx="3.5" fill="#F1F5F9"/>
+    <rect x="466" y="204" width="116" height="7" rx="3.5" fill="#EAB308"/>
+    <text x="430" y="244" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#64748B">Nitrogen · Phosphorus · Potassium</text>
+    <rect x="430" y="262" width="196" height="22" rx="11" fill="#F0FDF4"/>
+    <circle cx="442" cy="273" r="4" fill="#16A34A"/>
+    <text x="452" y="277" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#166534">Ready for your field conditions</text>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="478" y="326" width="174" height="92" rx="18" fill="#14532D"/>
+    <text x="498" y="352" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#BBF7D0" letter-spacing="1.1">EXPLAINABLE AI</text>
+    <text x="498" y="375" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Every reason visible</text>
+    <g stroke-linecap="round">
+      <path d="M500 399h98" stroke="#166534" stroke-width="6"/>
+      <path d="M500 399h68" stroke="#EAB308" stroke-width="6"/>
+      <path d="M500 399h29" stroke="#22C55E" stroke-width="6"/>
+    </g>
+  </g>
+
+  <g filter="url(#softShadow)" transform="translate(352 58)">
+    <rect width="76" height="36" rx="18" fill="#FFFFFF"/>
+    <circle cx="18" cy="18" r="6" fill="#DCFCE7"/>
+    <path d="M18 21v-6M18 17c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4Z" fill="#16A34A"/>
+    <text x="31" y="22" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#14532D">SHAP</text>
+  </g>
+
+  <g opacity=".7">
+    <circle cx="80" cy="300" r="5" fill="#EAB308"/>
+    <circle cx="112" cy="334" r="3.5" fill="#16A34A"/>
+    <path d="M60 282l-8-8M70 272l-4-11M120 322l8-6" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,258 @@
+{
+  "generated_at": "10 December 2026, 08:30 PM",
+  "selected_model": "Random Forest",
+  "selected_model_label": "Random Forest",
+  "notes": "Metrics recomputed from data/crop_recommendation.csv using the deterministic 800/200 stratified train-test split (random_state=42). The saved model at models/best_crop_model.pkl was evaluated on the same held-out rows, which match data/X_test.csv exactly.",
+  "dataset": {
+    "rows": 1000,
+    "features": 7,
+    "classes": 10,
+    "train_rows": 800,
+    "test_rows": 200,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "source": "data/crop_recommendation.csv",
+    "split": "80/20 stratified, random_state=42",
+    "x_test_file": "data/X_test.csv"
+  },
+  "models": [
+    {
+      "name": "Decision Tree",
+      "accuracy": 0.965,
+      "precision": 0.9652,
+      "recall": 0.965,
+      "f1": 0.965
+    },
+    {
+      "name": "K-Nearest Neighbors",
+      "accuracy": 0.955,
+      "precision": 0.9561,
+      "recall": 0.955,
+      "f1": 0.955
+    },
+    {
+      "name": "Random Forest",
+      "accuracy": 0.98,
+      "precision": 0.980808,
+      "recall": 0.98,
+      "f1": 0.97995
+    }
+  ],
+  "class_labels": [
+    "Chickpea",
+    "Cotton",
+    "Lentil",
+    "Maize",
+    "Mung Bean",
+    "Mustard",
+    "Potato",
+    "Rice",
+    "Sugarcane",
+    "Wheat"
+  ],
+  "per_class": [
+    {
+      "label": "Chickpea",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Cotton",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Lentil",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Maize",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Mung Bean",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Mustard",
+      "precision": 0.863636,
+      "recall": 0.95,
+      "f1": 0.904762,
+      "support": 20
+    },
+    {
+      "label": "Potato",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Rice",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Sugarcane",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 20
+    },
+    {
+      "label": "Wheat",
+      "precision": 0.944444,
+      "recall": 0.85,
+      "f1": 0.894737,
+      "support": 20
+    }
+  ],
+  "confusion_matrix": [
+    [
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      19,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      20,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      17
+    ]
+  ],
+  "macro_average": {
+    "precision": 0.980808,
+    "recall": 0.98,
+    "f1": 0.97995
+  },
+  "weighted_average": {
+    "precision": 0.980808,
+    "recall": 0.98,
+    "f1": 0.97995
+  },
+  "estimator_class": "RandomForestClassifier"
+}
