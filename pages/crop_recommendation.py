@@ -10,6 +10,7 @@ from backend.prediction import (
     predict_crop,
 )
 from backend.shap_explainer import ShapUnavailableError, explain_prediction
+from components import charts
 from components.cards import callout
 from components.forms import render_recommendation_form
 from components.header import render_page_header, section_heading
@@ -73,6 +74,38 @@ def render() -> None:
 
     result = st.session_state.get("recommendation_result")
     explanation = st.session_state.get("recommendation_explanation")
+
+    profile_label = charts.field_profile_label(values)
+    section_heading(
+        "Field Profile Overview",
+        "All seven entered parameters and how they compare with crop dataset medians.",
+        icon="chart",
+    )
+    profile_column, comparison_column = st.columns([1, 1], gap="large")
+    with profile_column:
+        with st.container(border=True, key="panel_glass_field_profile"):
+            charts.show_chart(
+                charts.field_profile_chart(values, profile_label),
+                key="field_profile_parameters",
+            )
+            st.caption(
+                "Each bar shows where a value sits within the observed dataset range. "
+                "Labels show the entered value with its unit."
+            )
+    with comparison_column:
+        with st.container(border=True, key="panel_glass_field_comparison"):
+            charts.show_chart(
+                charts.profile_comparison_chart(
+                    values,
+                    crop=result["crop"] if result else None,
+                    profile_label=profile_label,
+                ),
+                key="field_profile_comparison",
+            )
+            st.caption(
+                "Compares the current values with the recommended crop's dataset medians. "
+                "Before a recommendation, the overall dataset median is used."
+            )
 
     section_heading(
         "Recommendation Result",

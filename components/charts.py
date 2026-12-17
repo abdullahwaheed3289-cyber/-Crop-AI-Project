@@ -6,18 +6,21 @@ SHAP tables and return a themed Plotly figure.
 
 from __future__ import annotations
 
-from typing import Sequence
+from functools import lru_cache
+from typing import Mapping, Sequence
 
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from backend.data_loader import get_dataset
 from config import (
     CHART_COLORWAY,
     COLORS,
     CROP_CATEGORY_COLORS,
     FEATURE_ORDER,
     FEATURE_SPECS,
+    FIELD_PRESETS,
     PLOTLY_CONFIG,
 )
 
@@ -26,6 +29,54 @@ CHART_GRID = "rgba(74, 222, 128, 0.10)"
 CHART_AXIS = "rgba(74, 222, 128, 0.22)"
 CHART_TITLE = "#EAFBF0"
 CHART_MUTED = "#8FB8A0"
+
+
+@lru_cache(maxsize=1)
+def _crop_medians() -> pd.DataFrame:
+    frame = get_dataset()
+    return frame.groupby("label")[list(FEATURE_ORDER)].median()
+
+
+@lru_cache(maxsize=1)
+def _dataset_medians() -> pd.Series:
+    return get_dataset()[list(FEATURE_ORDER)].median()
+
+
+def field_profile_label(values: Mapping[str, float]) -> str:
+    """Return the matching example profile label, or a custom-input label."""
+
+    for preset in FIELD_PRESETS.values():
+        if all(
+            abs(float(values[key]) - float(preset["values"][key])) < 1e-6
+            for key in FEATURE_ORDER
+        ):
+            return str(preset["label"])
+    return "Current input values"
+
+
+def _profile_labels() -> list[str]:
+    labels: list[str] = []
+    for key in FEATURE_ORDER:
+        spec = FEATURE_SPECS[key]
+        if key == "ph":
+            labels.append("Soil pH")
+        else:
+            labels.append(f"{spec.short_label} ({spec.unit})")
+    return labels
+
+
+def _display_value(key: str, value: float) -> str:
+    spec = FEATURE_SPECS[key]
+    number = f"{value:.1f}" if spec.step < 1 else f"{value:.0f}"
+    unit = spec.unit or ("pH" if key == "ph" else "")
+    return f"{number} {unit}".strip()
+
+
+def _range_percent(key: str, value: float) -> float:
+    spec = FEATURE_SPECS[key]
+    span = spec.max_value - spec.min_value
+    position = (float(value) - spec.min_value) / span * 100.0 if span else 0.0
+    return max(0.0, min(100.0, position))
 
 
 def _axis_title(key: str) -> str:
@@ -364,6 +415,122 @@ def shap_summary_chart(shap_df: pd.DataFrame) -> go.Figure:
     return _style(fig, height=380)
 
 
+def field_profile_chart(
+    values: Mapping[str, float], profile_label: str | None = None
+) -> go.Figure:
+    """Show all seven entered parameters with units and dataset-range context."""
+
+    label = profile_label or field_profile_label(values)
+    labels = _profile_labels()
+    display = [_display_value(key, float(values[key])) for key in FEATURE_ORDER]
+    positions = [_range_percent(key, float(values[key])) for key in FEATURE_ORDER]
+
+    fig = go.Figure(
+        go.Bar(
+            x=positions,
+            y=labels,
+            orientation="h",
+            marker=dict(
+                color=positions,
+                colorscale=[[0, "#14532D"], [1, "#4ADE80"]],
+                line=dict(width=0),
+            ),
+            text=display,
+            textposition="outside",
+            cliponaxis=False,
+            customdata=display,
+            hovertemplate="<b>%{y}</b><br>Entered value: %{customdata}<extra></extra>",
+        )
+    )
+    fig.update_layout(
+        title=dict(text=f"Field profile · {label}", x=0.01),
+        xaxis_title="Position within dataset range (%)",
+    )
+    fig.update_xaxes(
+        showgrid=True,
+        gridcolor=CHART_GRID,
+        range=[0, 112],
+        automargin=True,
+        ticklabelstandoff=10,
+        title_standoff=20,
+    )
+    fig.update_yaxes(
+        autorange="reversed",
+        automargin=True,
+        ticklabelstandoff=10,
+        ticklabelposition="outside",
+    )
+    return _style(fig, height=380, margin=dict(l=168, r=104, t=56, b=78))
+
+
+def profile_comparison_chart(
+    values: Mapping[str, float],
+    crop: str | None = None,
+    profile_label: str | None = None,
+) -> go.Figure:
+    """Compare current inputs with dataset medians for the recommended crop."""
+
+    label = profile_label or field_profile_label(values)
+    medians = _crop_medians()
+    if crop and crop in medians.index:
+        baseline = medians.loc[crop]
+        baseline_name = f"{crop} median"
+    else:
+        baseline = _dataset_medians()
+        baseline_name = "Dataset median"
+
+    labels = _profile_labels()
+    current_values = [float(values[key]) for key in FEATURE_ORDER]
+    median_values = [float(baseline[key]) for key in FEATURE_ORDER]
+    fig = go.Figure()
+
+    for name, numbers, color in (
+        ("Current values", current_values, COLORS["emerald"]),
+        (baseline_name, median_values, COLORS["gold"]),
+    ):
+        display = [_display_value(key, value) for key, value in zip(FEATURE_ORDER, numbers)]
+        positions = [
+            _range_percent(key, value) for key, value in zip(FEATURE_ORDER, numbers)
+        ]
+        fig.add_trace(
+            go.Bar(
+                x=positions,
+                y=labels,
+                orientation="h",
+                name=name,
+                marker=dict(color=color, line=dict(width=0)),
+                cliponaxis=False,
+                customdata=display,
+                hovertemplate=(
+                    f"<b>{name}</b><br>%{{y}}<br>Value: %{{customdata}}"
+                    "<br>Dataset range position: %{x:.1f}%<extra></extra>"
+                ),
+            )
+        )
+
+    fig.update_layout(
+        title=dict(text=f"{label} vs {baseline_name}", x=0.01),
+        barmode="group",
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
+    )
+    fig.update_xaxes(
+        showgrid=True,
+        gridcolor=CHART_GRID,
+        range=[0, 112],
+        automargin=True,
+        ticklabelstandoff=10,
+        title_standoff=20,
+        title="Position within dataset range (%)",
+    )
+    fig.update_yaxes(
+        autorange="reversed",
+        automargin=True,
+        ticklabelstandoff=10,
+        ticklabelposition="outside",
+    )
+    return _style(fig, height=400, margin=dict(l=168, r=104, t=72, b=78))
+
+
 def contribution_chart(contributions: pd.DataFrame, crop: str | None = None) -> go.Figure:
     frame = contributions.sort_values("contribution", ascending=True)
     colors = [
@@ -399,11 +566,15 @@ def contribution_chart(contributions: pd.DataFrame, crop: str | None = None) -> 
         gridcolor=CHART_GRID,
         range=[-max_abs * 1.4, max_abs * 1.4],
         automargin=True,
-        ticklabelstandoff=8,
-        title_standoff=16,
+        ticklabelstandoff=10,
+        title_standoff=20,
     )
-    fig.update_yaxes(automargin=True, ticklabelstandoff=8)
-    return _style(fig, height=400, margin=dict(l=96, r=64, t=52, b=68))
+    fig.update_yaxes(
+        automargin=True,
+        ticklabelstandoff=10,
+        ticklabelposition="outside",
+    )
+    return _style(fig, height=400, margin=dict(l=132, r=64, t=56, b=80))
 
 
 def class_probability_chart(candidates: Sequence[dict]) -> go.Figure:
@@ -440,11 +611,15 @@ def class_probability_chart(candidates: Sequence[dict]) -> go.Figure:
         gridcolor=CHART_GRID,
         range=[0, 110],
         automargin=True,
-        ticklabelstandoff=8,
-        title_standoff=16,
+        ticklabelstandoff=10,
+        title_standoff=20,
     )
-    fig.update_yaxes(automargin=True, ticklabelstandoff=8)
-    return _style(fig, height=320, margin=dict(l=96, r=58, t=52, b=60))
+    fig.update_yaxes(
+        automargin=True,
+        ticklabelstandoff=10,
+        ticklabelposition="outside",
+    )
+    return _style(fig, height=320, margin=dict(l=132, r=58, t=56, b=76))
 
 
 def metric_comparison_chart(results, metric_key: str, metric_label: str) -> go.Figure:

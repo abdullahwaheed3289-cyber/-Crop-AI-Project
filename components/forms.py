@@ -81,19 +81,23 @@ def _render_presets() -> None:
         </div>
         """
     )
-    columns = st.columns(len(FIELD_PRESETS), gap="small")
-    for column, (key, preset) in zip(columns, FIELD_PRESETS.items()):
-        with column:
-            st.button(
-                preset["label"],
-                key=f"preset_{key}",
-                help=preset["caption"],
-                on_click=apply_preset_callback,
-                args=(key,),
-                icon=":material/tune:",
-                width="stretch",
-            )
-            st.caption(preset["caption"])
+    presets = list(FIELD_PRESETS.items())
+    row_size = 5
+    for start in range(0, len(presets), row_size):
+        row = presets[start : start + row_size]
+        columns = st.columns(len(row), gap="small")
+        for column, (key, preset) in zip(columns, row):
+            with column:
+                st.button(
+                    preset["label"],
+                    key=f"preset_{key}",
+                    help=preset["caption"],
+                    on_click=apply_preset_callback,
+                    args=(key,),
+                    icon=":material/tune:",
+                    width="stretch",
+                )
+                st.caption(preset["caption"])
 
 
 def _render_feature_input(key: str) -> None:
